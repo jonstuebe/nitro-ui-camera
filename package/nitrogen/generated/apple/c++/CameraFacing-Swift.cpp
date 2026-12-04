@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/CameraFacing-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/CameraFacing-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,17 +14,17 @@
 
 namespace margelo::nitro {
 
-  ::Camera::CameraFacing JSIConverter<::Camera::CameraFacing>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroCamera::CameraFacing JSIConverter<::NitroCamera::CameraFacing>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("front"): return ::Camera::CameraFacing::fromRawValue(0);
-      case hashString("back"): return ::Camera::CameraFacing::fromRawValue(1);
+      case hashString("front"): return ::NitroCamera::CameraFacing::fromRawValue(0);
+      case hashString("back"): return ::NitroCamera::CameraFacing::fromRawValue(1);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum CameraFacing - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Camera::CameraFacing>::toJSI(jsi::Runtime& runtime, const ::Camera::CameraFacing& value) {
+  jsi::Value JSIConverter<::NitroCamera::CameraFacing>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::CameraFacing& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"front">(runtime);
       case 1: return createJSIString<"back">(runtime);
@@ -33,7 +33,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Camera::CameraFacing>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroCamera::CameraFacing>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

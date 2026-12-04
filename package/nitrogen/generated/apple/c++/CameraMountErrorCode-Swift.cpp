@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/CameraMountErrorCode-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/CameraMountErrorCode-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,19 +14,19 @@
 
 namespace margelo::nitro {
 
-  ::Camera::CameraMountErrorCode JSIConverter<::Camera::CameraMountErrorCode>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroCamera::CameraMountErrorCode JSIConverter<::NitroCamera::CameraMountErrorCode>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("unavailable"): return ::Camera::CameraMountErrorCode::fromRawValue(0);
-      case hashString("permission"): return ::Camera::CameraMountErrorCode::fromRawValue(1);
-      case hashString("configuration"): return ::Camera::CameraMountErrorCode::fromRawValue(2);
-      case hashString("timeout"): return ::Camera::CameraMountErrorCode::fromRawValue(3);
+      case hashString("unavailable"): return ::NitroCamera::CameraMountErrorCode::fromRawValue(0);
+      case hashString("permission"): return ::NitroCamera::CameraMountErrorCode::fromRawValue(1);
+      case hashString("configuration"): return ::NitroCamera::CameraMountErrorCode::fromRawValue(2);
+      case hashString("timeout"): return ::NitroCamera::CameraMountErrorCode::fromRawValue(3);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum CameraMountErrorCode - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Camera::CameraMountErrorCode>::toJSI(jsi::Runtime& runtime, const ::Camera::CameraMountErrorCode& value) {
+  jsi::Value JSIConverter<::NitroCamera::CameraMountErrorCode>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::CameraMountErrorCode& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"unavailable">(runtime);
       case 1: return createJSIString<"permission">(runtime);
@@ -37,7 +37,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Camera::CameraMountErrorCode>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroCamera::CameraMountErrorCode>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

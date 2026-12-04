@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/JCallback_void_CameraMountError.hpp>
+#include <NitroCamera/private/JCallback_void_CameraMountError.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Camera/private/JCameraMountError.hpp>
+#include <NitroCamera/private/JCameraMountError.hpp>
 
-namespace margelo::nitro::app::camera {
+namespace margelo::nitro::nitroui::camera {
 
   jni::local_ref<JCallback_void_CameraMountError::JFunction_cxx> JCallback_void_CameraMountError::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_CameraMountError::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::camera::JCameraMountError>>::Type error) const {
+  JNIRetainedValue<void>::Type JCallback_void_CameraMountError::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountError>>::Type error) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JCameraMountError>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::camera::JCameraMountError>>::borrow(error));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountError>>::borrow(error));
   }
 
   jni::local_ref<JCallback_void_CameraMountError::JavaPart> JCallback_void_CameraMountError::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::camera {
 
   JCallback_void_CameraMountError::JCallback_void_CameraMountError(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::camera
+} // namespace margelo::nitro::nitroui::camera

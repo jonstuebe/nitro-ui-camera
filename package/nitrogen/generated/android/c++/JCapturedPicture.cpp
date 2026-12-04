@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/JCapturedPicture.hpp>
+#include <NitroCamera/private/JCapturedPicture.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
@@ -15,12 +15,12 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::camera::JCapturedPicture> JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCapturedPicture>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::camera::JCapturedPicture> JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCapturedPicture>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::camera::JCapturedPicture::create(JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
+    return margelo::nitro::nitroui::camera::JCapturedPicture::create(JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCapturedPicture>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::camera::JCapturedPicture> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCapturedPicture>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::camera::JCapturedPicture> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "uri"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getUri()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "width"), JSIConverter<jdouble>::toJSI(runtime, value->getWidth()));
@@ -28,7 +28,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCapturedPicture>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCapturedPicture>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

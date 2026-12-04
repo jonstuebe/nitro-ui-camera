@@ -8,7 +8,7 @@ internal import UIKit
 /// back to the main thread, where the view and JavaScript live.
 final class CameraSession {
   let session = AVCaptureSession()
-  private let queue = DispatchQueue(label: "app.camera.session", qos: .userInitiated)
+  private let queue = DispatchQueue(label: "nitroui.camera.session", qos: .userInitiated)
   private let photoOutput = AVCapturePhotoOutput()
 
   // Owned by `queue`.
@@ -82,7 +82,7 @@ final class CameraSession {
     queue.async { [weak self] in
       guard let self else { return }
       guard self.session.isRunning, let connection = self.photoOutput.connection(with: .video) else {
-        return completion(.failure(RuntimeError("The camera isn't running.")))
+        return completion(.failure(RuntimeError("NOT_READY: The camera isn't running.")))
       }
       CaptureRotation.apply(orientation, to: connection)
       let settings = AVCapturePhotoSettings(format: [

@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import CameraAppleCxx
+internal import NitroCameraAppleCxx
 public import NitroUIRenderer
 
 /**
@@ -16,11 +16,11 @@ public import NitroUIRenderer
 @_expose(Cxx)
 public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::app::camera::swift_bridge`)
-   * from `CameraAppleCxx/CameraAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::camera::swift_bridge`)
+   * from `NitroCameraAppleCxx/NitroCameraAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.app.camera.swift_bridge
+  public typealias bridge = margelo.nitro.nitroui.camera.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridCameraViewSpec`.
@@ -30,7 +30,7 @@ public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_ = .init()
 
   /**
    * Create a new `HybridCameraViewSpec_cxx` that wraps the given `HybridCameraViewSpec`.
@@ -72,13 +72,13 @@ public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_(value)
     return value
   }
 
@@ -86,7 +86,7 @@ public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
   // metadata from two modules when the base belongs to an external module.
   @_expose(!Cxx)
   public override func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_ {
-    let own: bridge.std__shared_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_ = getCxxPart()
+    let own: bridge.std__shared_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_ = getCxxPart()
     return bridge.upcast_CameraView_to_View(own)
   }
 
@@ -94,7 +94,7 @@ public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridCameraViewSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridCameraViewSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_ {
     return value.getCxxPart()
   }
 
@@ -161,21 +161,21 @@ public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.zoom = zoom
   }
 
-  public final func getOnReady() -> (margelo.nitro.app.camera.swift_bridge.Callback_void)? {
+  public final func getOnReady() -> (margelo.nitro.nitroui.camera.swift_bridge.Callback_void)? {
     let value = __implementation.onReady
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnReady(onReady: (margelo.nitro.app.camera.swift_bridge.Callback_void)?) -> Void {
+  public final func setOnReady(onReady: (margelo.nitro.nitroui.camera.swift_bridge.Callback_void)?) -> Void {
     __implementation.onReady = onReady.map { $0 }
   }
 
-  public final func getOnError() -> (margelo.nitro.app.camera.swift_bridge.Callback_void___Camera__CameraMountError)? {
+  public final func getOnError() -> (margelo.nitro.nitroui.camera.swift_bridge.Callback_void___NitroCamera__CameraMountError)? {
     let value = __implementation.onError
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnError(onError: (margelo.nitro.app.camera.swift_bridge.Callback_void___Camera__CameraMountError)?) -> Void {
+  public final func setOnError(onError: (margelo.nitro.nitroui.camera.swift_bridge.Callback_void___NitroCamera__CameraMountError)?) -> Void {
     __implementation.onError = onError.map { $0 }
   }
 
@@ -184,7 +184,7 @@ public final class HybridCameraViewSpec_cxx: HybridViewSpec_cxx {
   public final func takePicture(options: TakePictureOptions, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.takePicture(options: options)
-      __outResult.initializeMemory(as: margelo.nitro.app.camera.swift_bridge.Promise___Camera__CapturedPicture.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.camera.swift_bridge.Promise___NitroCamera__CapturedPicture.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())

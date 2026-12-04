@@ -32,3 +32,13 @@ export interface CapturedPicture {
   width: number
   height: number
 }
+
+/** Whether the app may use the camera. */
+export type PermissionStatus = 'granted' | 'denied' | 'undetermined'
+
+/** The camera permission as the platform reports it. */
+export interface NativePermissionResponse {
+  status: PermissionStatus
+  /** False once only the system Settings can grant it. */
+  canAskAgain: boolean
+}

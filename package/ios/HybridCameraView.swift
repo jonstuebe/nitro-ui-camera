@@ -52,7 +52,7 @@ final class HybridCameraView: HybridCameraViewSpec {
   }
 
   func takePicture(options: TakePictureOptions) throws -> any Promise<CapturedPicture> {
-    let promise = Promise___Camera__CapturedPicture.pending()
+    let promise = Promise___NitroCamera__CapturedPicture.pending()
     camera.capture(flash: flash, quality: options.quality, orientation: preview.interfaceOrientation) { result in
       DispatchQueue.main.async {
         switch result {

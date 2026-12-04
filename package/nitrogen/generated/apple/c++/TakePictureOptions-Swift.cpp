@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/TakePictureOptions-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/TakePictureOptions-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Camera::TakePictureOptions JSIConverter<::Camera::TakePictureOptions>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroCamera::TakePictureOptions JSIConverter<::NitroCamera::TakePictureOptions>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Camera::TakePictureOptions::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))));
+    return ::NitroCamera::TakePictureOptions::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))));
   }
 
-  jsi::Value JSIConverter<::Camera::TakePictureOptions>::toJSI(jsi::Runtime& runtime, const ::Camera::TakePictureOptions& value) {
+  jsi::Value JSIConverter<::NitroCamera::TakePictureOptions>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::TakePictureOptions& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "quality"), JSIConverter<double>::toJSI(runtime, value.getQuality_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Camera::TakePictureOptions>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroCamera::TakePictureOptions>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

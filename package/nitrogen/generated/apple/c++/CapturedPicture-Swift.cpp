@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/CapturedPicture-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/CapturedPicture-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Camera::CapturedPicture JSIConverter<::Camera::CapturedPicture>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroCamera::CapturedPicture JSIConverter<::NitroCamera::CapturedPicture>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Camera::CapturedPicture::init_cxx(JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
+    return ::NitroCamera::CapturedPicture::init_cxx(JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
   }
 
-  jsi::Value JSIConverter<::Camera::CapturedPicture>::toJSI(jsi::Runtime& runtime, const ::Camera::CapturedPicture& value) {
+  jsi::Value JSIConverter<::NitroCamera::CapturedPicture>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::CapturedPicture& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "uri"), JSIConverter<swift::String>::toJSI(runtime, value.getUri_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "width"), JSIConverter<double>::toJSI(runtime, value.getWidth_cxx()));
@@ -24,7 +24,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::Camera::CapturedPicture>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroCamera::CapturedPicture>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

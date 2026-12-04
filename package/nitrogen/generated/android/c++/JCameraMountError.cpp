@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/JCameraMountError.hpp>
-#include <Camera/private/JCameraMountErrorCode.hpp>
+#include <NitroCamera/private/JCameraMountError.hpp>
+#include <NitroCamera/private/JCameraMountErrorCode.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -14,23 +14,23 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::camera::JCameraMountError> JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraMountError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountError> JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::camera::JCameraMountError::create(JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraMountErrorCode>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
+    return margelo::nitro::nitroui::camera::JCameraMountError::create(JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountErrorCode>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraMountError>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::camera::JCameraMountError> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountError>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::camera::JCameraMountError> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "code"), JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraMountErrorCode>>::toJSI(runtime, value->getCode()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "code"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountErrorCode>>::toJSI(runtime, value->getCode()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "message"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getMessage()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraMountError>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountError>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraMountErrorCode>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
+    return JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraMountErrorCode>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
   }
 
 } // namespace margelo::nitro

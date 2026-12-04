@@ -7,15 +7,15 @@
 
 public import NitroModules
 internal import CxxStdlib
-internal import CameraAppleCxx
+internal import NitroCameraAppleCxx
 
-public typealias Callback_void = margelo.nitro.app.camera.swift_bridge.Callback_void
+public typealias Callback_void = margelo.nitro.nitroui.camera.swift_bridge.Callback_void
 
 extension Callback_void {
   public typealias Arguments = ()
   public typealias Return = Void
-  public typealias AsyncResult = margelo.nitro.app.camera.swift_bridge.Promise_void
-  private typealias bridge = margelo.nitro.app.camera.swift_bridge
+  public typealias AsyncResult = margelo.nitro.nitroui.camera.swift_bridge.Promise_void
+  private typealias bridge = margelo.nitro.nitroui.camera.swift_bridge
 
   public borrowing func __nitroCallSync(_ arguments: Arguments) throws -> Return {
     let __result = bridge.callSync_Callback_void(self)

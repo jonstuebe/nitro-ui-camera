@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/JCameraFlashMode.hpp>
+#include <NitroCamera/private/JCameraFlashMode.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::camera::JCameraFlashMode> JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFlashMode>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::camera::JCameraFlashMode::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::camera::JCameraFlashMode> JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFlashMode>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::camera::JCameraFlashMode::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::camera::JCameraFlashMode> JSIConverter<jni::alias_ref<margelo::nitro::app::camera::JCameraFlashMode>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::camera::JCameraFlashMode::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::camera::JCameraFlashMode> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::camera::JCameraFlashMode>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::camera::JCameraFlashMode::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFlashMode>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFlashMode>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("off"): return 0;
@@ -31,7 +31,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFlashMode>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::camera::JCameraFlashMode> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFlashMode>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::camera::JCameraFlashMode> value) {
     switch (value->value()) {
       case 0: return createJSIString<"off">(runtime);
       case 1: return createJSIString<"on">(runtime);
@@ -41,7 +41,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFlashMode>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFlashMode>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

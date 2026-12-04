@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/CameraFlashMode-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/CameraFlashMode-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Camera::CameraFlashMode JSIConverter<::Camera::CameraFlashMode>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroCamera::CameraFlashMode JSIConverter<::NitroCamera::CameraFlashMode>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("off"): return ::Camera::CameraFlashMode::fromRawValue(0);
-      case hashString("on"): return ::Camera::CameraFlashMode::fromRawValue(1);
-      case hashString("auto"): return ::Camera::CameraFlashMode::fromRawValue(2);
+      case hashString("off"): return ::NitroCamera::CameraFlashMode::fromRawValue(0);
+      case hashString("on"): return ::NitroCamera::CameraFlashMode::fromRawValue(1);
+      case hashString("auto"): return ::NitroCamera::CameraFlashMode::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum CameraFlashMode - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Camera::CameraFlashMode>::toJSI(jsi::Runtime& runtime, const ::Camera::CameraFlashMode& value) {
+  jsi::Value JSIConverter<::NitroCamera::CameraFlashMode>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::CameraFlashMode& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"off">(runtime);
       case 1: return createJSIString<"on">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Camera::CameraFlashMode>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroCamera::CameraFlashMode>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

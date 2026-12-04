@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/HybridCameraViewSpecSwift.hpp>
+#include <NitroCamera/private/HybridCameraViewSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::camera {
+namespace margelo::nitro::nitroui::camera {
 
   std::string HybridCameraViewSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -18,19 +18,19 @@ namespace margelo::nitro::app::camera {
 
   // Properties
 
-  ::Camera::CameraFacing HybridCameraViewSpecSwift::getFacing() {
+  ::NitroCamera::CameraFacing HybridCameraViewSpecSwift::getFacing() {
     return _swiftPart.getFacing();
   }
 
-  void HybridCameraViewSpecSwift::setFacing(::Camera::CameraFacing facing) {
+  void HybridCameraViewSpecSwift::setFacing(::NitroCamera::CameraFacing facing) {
     return _swiftPart.setFacing(facing);
   }
 
-  ::Camera::CameraFlashMode HybridCameraViewSpecSwift::getFlash() {
+  ::NitroCamera::CameraFlashMode HybridCameraViewSpecSwift::getFlash() {
     return _swiftPart.getFlash();
   }
 
-  void HybridCameraViewSpecSwift::setFlash(::Camera::CameraFlashMode flash) {
+  void HybridCameraViewSpecSwift::setFlash(::NitroCamera::CameraFlashMode flash) {
     return _swiftPart.setFlash(flash);
   }
 
@@ -50,18 +50,18 @@ namespace margelo::nitro::app::camera {
     return _swiftPart.setOnReady(onReady);
   }
 
-  swift::Optional<Callback<void(const ::Camera::CameraMountError&)>> HybridCameraViewSpecSwift::getOnError() {
+  swift::Optional<Callback<void(const ::NitroCamera::CameraMountError&)>> HybridCameraViewSpecSwift::getOnError() {
     return _swiftPart.getOnError();
   }
 
-  void HybridCameraViewSpecSwift::setOnError(const swift::Optional<Callback<void(const ::Camera::CameraMountError&)>>& onError) {
+  void HybridCameraViewSpecSwift::setOnError(const swift::Optional<Callback<void(const ::NitroCamera::CameraMountError&)>>& onError) {
     return _swiftPart.setOnError(onError);
   }
 
   // Methods
 
-  Promise<::Camera::CapturedPicture> HybridCameraViewSpecSwift::takePicture(const ::Camera::TakePictureOptions& options) {
-    auto __result = withCxxResult<Promise<::Camera::CapturedPicture>>([&](void* __outResult) {
+  Promise<::NitroCamera::CapturedPicture> HybridCameraViewSpecSwift::takePicture(const ::NitroCamera::TakePictureOptions& options) {
+    auto __result = withCxxResult<Promise<::NitroCamera::CapturedPicture>>([&](void* __outResult) {
       return _swiftPart.takePicture(options, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -72,12 +72,12 @@ namespace margelo::nitro::app::camera {
 
   // Constructor
 
-  ::Camera::HybridCameraViewSpec_cxx HybridCameraViewSpecSwift::constructor() {
-    auto __result = ::Camera::HybridCameraViewSpec_cxx::constructor();
+  ::NitroCamera::HybridCameraViewSpec_cxx HybridCameraViewSpecSwift::constructor() {
+    auto __result = ::NitroCamera::HybridCameraViewSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::Camera::HybridCameraViewSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroCamera::HybridCameraViewSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridCameraViewSpecSwift::Class::get() {
@@ -93,4 +93,4 @@ namespace margelo::nitro::app::camera {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::camera
+} // namespace margelo::nitro::nitroui::camera

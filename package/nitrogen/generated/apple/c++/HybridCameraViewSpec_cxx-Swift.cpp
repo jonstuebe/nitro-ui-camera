@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/HybridCameraViewSpec_cxx-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
-#include <Camera/private/HybridCameraViewSpecSwift.hpp>
+#include <NitroCamera/private/HybridCameraViewSpec_cxx-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/HybridCameraViewSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::Camera::HybridCameraViewSpec_cxx JSIConverter<::Camera::HybridCameraViewSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::camera::HybridCameraViewSpecSwift>>::fromJSI(runtime, value);
-    return ::Camera::HybridCameraViewSpec_cxx::fromUnsafe(margelo::nitro::app::camera::swift_bridge::get_std__shared_ptr_margelo__nitro__app__camera__HybridCameraViewSpec_(hybridSpec));
+  ::NitroCamera::HybridCameraViewSpec_cxx JSIConverter<::NitroCamera::HybridCameraViewSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::camera::HybridCameraViewSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroCamera::HybridCameraViewSpec_cxx::fromUnsafe(margelo::nitro::nitroui::camera::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__camera__HybridCameraViewSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::Camera::HybridCameraViewSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::Camera::HybridCameraViewSpec_cxx& value) {
-    auto hybridSpec = ::Camera::HybridCameraViewSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::camera::HybridCameraViewSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroCamera::HybridCameraViewSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::HybridCameraViewSpec_cxx& value) {
+    auto hybridSpec = ::NitroCamera::HybridCameraViewSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::camera::HybridCameraViewSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::Camera::HybridCameraViewSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::camera::HybridCameraViewSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroCamera::HybridCameraViewSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::camera::HybridCameraViewSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

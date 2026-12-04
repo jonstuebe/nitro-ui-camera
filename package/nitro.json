@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "camera"
   ],
   "apple": {
-    "moduleName": "Camera"
+    "moduleName": "NitroCamera"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "camera"
     ],
-    "cxxLibName": "Camera"
+    "cxxLibName": "NitroCamera"
   },
   "ignorePaths": [
     "**/node_modules",

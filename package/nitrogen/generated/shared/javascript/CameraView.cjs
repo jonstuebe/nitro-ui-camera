@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get CameraView() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.camera.CameraView')
+      hybridClass = NitroModules.getHybridClass('nitroui.camera.CameraView')
     }
     return hybridClass
   },

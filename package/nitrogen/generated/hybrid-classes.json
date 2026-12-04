@@ -1,6 +1,20 @@
 {
   "version": 2,
   "classes": {
+    "CameraPermissions": {
+      "android": {
+        "implementation": {
+          "className": "HybridCameraPermissions"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridCameraPermissions"
+        },
+        "language": "swift"
+      }
+    },
     "CameraView": {
       "android": {
         "implementation": {

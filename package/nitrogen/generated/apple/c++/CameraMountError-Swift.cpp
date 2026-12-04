@@ -5,29 +5,29 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/CameraMountError-Swift.hpp>
-#include <Camera/private/Camera-Swift-Cxx-Umbrella.hpp>
+#include <NitroCamera/private/CameraMountError-Swift.hpp>
+#include <NitroCamera/private/NitroCamera-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Camera::CameraMountError JSIConverter<::Camera::CameraMountError>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroCamera::CameraMountError JSIConverter<::NitroCamera::CameraMountError>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Camera::CameraMountError::init_cxx(JSIConverter<::Camera::CameraMountErrorCode>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
+    return ::NitroCamera::CameraMountError::init_cxx(JSIConverter<::NitroCamera::CameraMountErrorCode>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
   }
 
-  jsi::Value JSIConverter<::Camera::CameraMountError>::toJSI(jsi::Runtime& runtime, const ::Camera::CameraMountError& value) {
+  jsi::Value JSIConverter<::NitroCamera::CameraMountError>::toJSI(jsi::Runtime& runtime, const ::NitroCamera::CameraMountError& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "code"), JSIConverter<::Camera::CameraMountErrorCode>::toJSI(runtime, value.getCode_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "code"), JSIConverter<::NitroCamera::CameraMountErrorCode>::toJSI(runtime, value.getCode_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "message"), JSIConverter<swift::String>::toJSI(runtime, value.getMessage_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Camera::CameraMountError>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroCamera::CameraMountError>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::Camera::CameraMountErrorCode>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
+    return JSIConverter<::NitroCamera::CameraMountErrorCode>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "code"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
   }
 
 } // namespace margelo::nitro

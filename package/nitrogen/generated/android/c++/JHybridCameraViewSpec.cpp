@@ -5,25 +5,25 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/JHybridCameraViewSpec.hpp>
-#include <Camera/private/JCameraFacing.hpp>
-#include <Camera/private/JCameraFlashMode.hpp>
+#include <NitroCamera/private/JHybridCameraViewSpec.hpp>
+#include <NitroCamera/private/JCameraFacing.hpp>
+#include <NitroCamera/private/JCameraFlashMode.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Camera/private/JCallback_void.hpp>
+#include <NitroCamera/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
-#include <Camera/private/JCallback_void_CameraMountError.hpp>
-#include <Camera/private/JCameraMountError.hpp>
-#include <Camera/private/JCapturedPicture.hpp>
+#include <NitroCamera/private/JCallback_void_CameraMountError.hpp>
+#include <NitroCamera/private/JCameraMountError.hpp>
+#include <NitroCamera/private/JCapturedPicture.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Camera/private/JTakePictureOptions.hpp>
+#include <NitroCamera/private/JTakePictureOptions.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::camera {
+namespace margelo::nitro::nitroui::camera {
 
   JHybridCameraViewSpec::~JHybridCameraViewSpec() = default;
 
@@ -107,22 +107,22 @@ namespace margelo::nitro::app::camera {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jdouble /* zoom */)>("setZoom");
     __method(_javaPart, CxxPart::getClass(), zoom);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void::JavaPart>>> JHybridCameraViewSpec::getOnReady() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void::JavaPart>>>()>("getOnReady");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void::JavaPart>>> JHybridCameraViewSpec::getOnReady() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void::JavaPart>>>()>("getOnReady");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridCameraViewSpec::setOnReady(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void::JavaPart>>>& onReady) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void::JavaPart>>> /* onReady */)>("setOnReady");
+  void JHybridCameraViewSpec::setOnReady(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void::JavaPart>>>& onReady) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void::JavaPart>>> /* onReady */)>("setOnReady");
     __method(_javaPart, CxxPart::getClass(), onReady);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void_CameraMountError::JavaPart>>> JHybridCameraViewSpec::getOnError() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void_CameraMountError::JavaPart>>>()>("getOnError");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void_CameraMountError::JavaPart>>> JHybridCameraViewSpec::getOnError() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void_CameraMountError::JavaPart>>>()>("getOnError");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridCameraViewSpec::setOnError(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void_CameraMountError::JavaPart>>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::camera::JCallback_void_CameraMountError::JavaPart>>> /* onError */)>("setOnError");
+  void JHybridCameraViewSpec::setOnError(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void_CameraMountError::JavaPart>>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::camera::JCallback_void_CameraMountError::JavaPart>>> /* onError */)>("setOnError");
     __method(_javaPart, CxxPart::getClass(), onError);
   }
 
@@ -133,4 +133,4 @@ namespace margelo::nitro::app::camera {
     return __result;
   }
 
-} // namespace margelo::nitro::app::camera
+} // namespace margelo::nitro::nitroui::camera

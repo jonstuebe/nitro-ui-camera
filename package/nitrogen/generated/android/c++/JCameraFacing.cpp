@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Camera/private/JCameraFacing.hpp>
+#include <NitroCamera/private/JCameraFacing.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::camera::JCameraFacing> JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFacing>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::camera::JCameraFacing::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::camera::JCameraFacing> JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFacing>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::camera::JCameraFacing::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::camera::JCameraFacing> JSIConverter<jni::alias_ref<margelo::nitro::app::camera::JCameraFacing>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::camera::JCameraFacing::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::camera::JCameraFacing> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::camera::JCameraFacing>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::camera::JCameraFacing::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFacing>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFacing>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("front"): return 0;
@@ -30,7 +30,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFacing>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::camera::JCameraFacing> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFacing>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::camera::JCameraFacing> value) {
     switch (value->value()) {
       case 0: return createJSIString<"front">(runtime);
       case 1: return createJSIString<"back">(runtime);
@@ -39,7 +39,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::camera::JCameraFacing>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::camera::JCameraFacing>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {
