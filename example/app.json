@@ -1,0 +1,6 @@
+{
+  "name": "CameraExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
