@@ -12,3 +12,4 @@ xcuserdata/
 *.tgz
 android/app/build/
 local.properties
+example/ios/NitroUI.xcodeproj/project.xcworkspace/
