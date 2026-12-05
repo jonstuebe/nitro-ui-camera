@@ -1,7 +1,7 @@
 // One screen that uses all of nitro-ui-camera and shows the results: the
 // camera permission (functions and hook), a live preview with facing, flash
 // and zoom, pictures with a thumbnail, and the typed failures.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   type CameraFacing,
   type CameraFlashMode,
@@ -15,7 +15,7 @@ import {
   requestCameraPermissionsAsync,
   useCameraPermissions,
 } from 'nitro-ui-camera'
-import { Image, ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { Image, ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 import { ImageFactory, type Image as NativeImage } from 'nitro-ui-renderer/hybrids'
 
 const flashModes: ReadonlyArray<CameraFlashMode> = ['off', 'on', 'auto']
@@ -111,6 +111,10 @@ export function App() {
   // The last mounted camera's handle, kept after it hides: taking a picture
   // with it then is the NOT_MOUNTED path.
   const lastHandle = useRef<CameraViewRef | null>(null)
+  const cameraRef = (handle: CameraViewRef | null) => {
+    camera.current = handle
+    if (handle !== null) lastHandle.current = handle
+  }
 
   const [permission, requestPermission, getPermission] = useCameraPermissions()
   const [permissionLine, setPermissionLine] = useState('Use the buttons to read or ask for the permission.')
@@ -120,9 +124,12 @@ export function App() {
   const [zoom, setZoom] = useState(0)
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState('No picture yet.')
-  const [picture, setPicture] = useState<{ picture: CapturedPicture; image: NativeImage | undefined }>()
+  const [picture, setPicture] = useState<{ picture: CapturedPicture; image: NativeImage | undefined; quality: number }>()
 
   const shown = status.tag !== 'hidden'
+  // "Show and take now": take a picture as soon as the new view is mounted,
+  // before it reports ready (the NOT_READY path).
+  const [takeOnMount, setTakeOnMount] = useState(false)
 
   const run = (label: string, read: () => Promise<PermissionResponse>) => {
     read().then(
@@ -138,16 +145,24 @@ export function App() {
       view === null ? Promise.reject(new Error('Show the camera once first.')) : view.takePictureAsync({ quality })
     attempt.then(
       (taken) => {
-        setPicture({ picture: taken, image: loadThumbnail(taken.uri) })
+        setPicture({ picture: taken, image: loadThumbnail(taken.uri), quality })
         setResult(`Took a ${taken.width}×${taken.height} picture: ${taken.uri}`)
       },
       (error: unknown) => setResult(`Couldn't take a picture: ${describeError(error)}`),
     ).finally(() => setBusy(false))
   }
 
+  useEffect(() => {
+    if (!takeOnMount || !shown) return
+    setTakeOnMount(false)
+    take(camera, 1)
+  }, [takeOnMount, shown])
+
   return (
     <ScrollView layout={{ flex: 1 }} style={{ background: colorScheme === 'dark' ? 'black' : '#f2f2f7' }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24, paddingHorizontal: 20, gap: 8 }}>
+      <ScrollViewContent
+        layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24, paddingHorizontal: 20, gap: 8 }}
+      >
         <Text fontSize={28} color={colorScheme === 'dark' ? 'white' : 'black'}>
           nitro-ui-camera
         </Text>
@@ -180,16 +195,13 @@ export function App() {
           <CameraView
             // A new permission state mounts a new camera, which starts with it.
             key={`camera-${permission?.status ?? 'unknown'}`}
-            ref={camera}
+            ref={cameraRef}
             layout={{ height: 360 }}
             style={{ cornerRadius: 12 }}
             facing={facing}
             flash={flash}
             zoom={zoom}
-            onCameraReady={() => {
-              lastHandle.current = camera.current
-              setStatus({ tag: 'ready' })
-            }}
+            onCameraReady={() => setStatus({ tag: 'ready' })}
             onMountError={(error) => setStatus({ tag: 'failed', error })}
           />
         )}
@@ -208,10 +220,33 @@ export function App() {
 
         <Section title="PICTURES" />
         <Row>
-          <Button label="Take picture" disabled={busy} onPress={() => take(camera, 0.8)} />
+          <Button label="Take q=1" disabled={busy} onPress={() => take(camera, 1)} />
+          <Button label="Take q=0.3" disabled={busy} onPress={() => take(camera, 0.3)} />
+          <Button label="Take q=2" disabled={busy} onPress={() => take(camera, 2)} />
+        </Row>
+        <Row>
           <Button label="Take after hiding" disabled={busy || shown} onPress={() => take(lastHandle, 1)} />
+          <Button
+            label="Show and take now"
+            disabled={busy || shown}
+            onPress={() => {
+              setStatus({ tag: 'starting' })
+              setTakeOnMount(true)
+            }}
+          />
+        </Row>
+        <Row>
+          <Button
+            label="Take then hide"
+            disabled={busy || !shown}
+            onPress={() => {
+              take(camera, 1)
+              setStatus({ tag: 'hidden' })
+            }}
+          />
         </Row>
         <Line text={busy ? 'Taking a picture…' : result} />
+        {picture !== undefined && <Line text={`Quality ${picture.quality}, thumbnail ${picture.image === undefined ? 'failed to load' : 'loaded'}`} />}
         {picture?.image !== undefined && (
           <Image
             image={picture.image}
@@ -220,7 +255,7 @@ export function App() {
             resizeMode="contain"
           />
         )}
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
